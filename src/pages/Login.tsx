@@ -10,6 +10,7 @@ export function LoginPage() {
   const [email, setEmail] = useState(() => window.localStorage.getItem(REMEMBERED_EMAIL_KEY) ?? "");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(() => window.localStorage.getItem(REMEMBERED_EMAIL_KEY) !== null);
+  const [showPassword, setShowPassword] = useState(false);
   const [showResetHelp, setShowResetHelp] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -32,17 +33,26 @@ export function LoginPage() {
   return (
     <div className="login-page">
       <h1>Log In</h1>
-      <InputField id="loginEmailInput" label="Email" value={email} onChange={setEmail} />
+      <InputField id="emailInput" label="Email" value={email} onChange={setEmail} />
       <InputField
         id="passwordInput"
         label="Password"
-        type="password"
+        type={showPassword ? "text" : "password"}
         value={password}
         onChange={setPassword}
       />
       {error && <p className="error-message">{error}</p>}
-      <Button id="signInBtn" label="Log In" onClick={handleLogin} />
+      <Button id="loginSubmitBtn" label="Log In" onClick={handleLogin} />
       <div className="login-options">
+        <label htmlFor="showPasswordCheckbox">
+          <input
+            id="showPasswordCheckbox"
+            type="checkbox"
+            checked={showPassword}
+            onChange={(event) => setShowPassword(event.target.checked)}
+          />
+          Show password
+        </label>
         <label htmlFor="rememberMeCheckbox">
           <input
             id="rememberMeCheckbox"
